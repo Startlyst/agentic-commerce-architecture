@@ -188,7 +188,7 @@
     }
   },
   "protocol": "startlyst.b2b-procurement.si/v1",
-  "merkleRootReference": "14de8beee66202f8855efdb933b3a713b31e793d157c5f37fdde32fdb5c46f55",
+  "merkleRootReference": "d45ef439d7fbd85db5bcd90e27abb25b84678239b2ca275401ebeb8a48cd80a7",
   "pricingMasterReference": [
     {
       "tier": "Tier 1: Startup Series-A",
