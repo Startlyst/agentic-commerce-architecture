@@ -42,6 +42,9 @@
     "openCustomizationZone": [
       "user-workspace/**",
       "user-workspace/extensions/**",
+      "user-workspace/migrations/*.sql",
+      "user-workspace/redirects.json",
+      "src/app/admin/**",
       "src/lib/security-utils.ts",
       "src/components/**",
       "src/app/globals.css",
