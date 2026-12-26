@@ -18,15 +18,17 @@ To help us triage and remediate rapidly, please include:
 
 ---
 
-## 2. Initial Response & Remediation SLA (UTC)
+## 2. Target Vulnerability Response Objectives (UTC — Non-Binding Best-Effort Targets, Not a Contractual SLA)
 
-| Milestone | Target SLA |
+> **AS-IS Disclaimer (UCC § 2-316)**: The timelines below are internal best-effort security triage targets and do not constitute a contractual Service Level Agreement (SLA), warranty, or financial credit commitment.
+
+| Milestone | Best-Effort Target Objective |
 | :--- | :--- |
-| Initial Acknowledgment of Report | Within **24 hours (UTC)** |
-| Technical Triage & Severity Classification | Within **72 hours (UTC)** |
-| Critical Vulnerability Mitigation / Patch Release | Target within **72 hours** of confirmation |
-| High Vulnerability Mitigation / Patch Release | Target within **7 business days** of confirmation |
-| Medium / Low Vulnerability Remediation | Scheduled into the next hardened release cycle |
+| Initial Acknowledgment of Report | Best-effort target: within **24 hours (UTC)** |
+| Technical Triage & Severity Classification | Best-effort target: within **72 hours (UTC)** |
+| Critical Vulnerability Mitigation / Patch Release | Best-effort target: within **72 hours** of confirmation |
+| High Vulnerability Mitigation / Patch Release | Best-effort target: within **7 business days** of confirmation |
+| Medium / Low Vulnerability Remediation | Scheduled into a subsequent hardened release cycle |
 
 ---
 

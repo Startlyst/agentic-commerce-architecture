@@ -54,6 +54,6 @@
       "core-engine/subscription-attestation-guard.ts",
       ".startlyst/core-manifest.json"
     ],
-    "policy": "Licensed enterprises and their AI agents have 100% freedom to customize UI, responsive layouts, 8+ extension hooks, custom workspace helpers, and checkout flows in user-workspace/** under Zero Runtime Lock-in (0 production phone-home calls), while core-engine/** and src/lib/security-utils.ts remain read-only and SHA-256 integrity-verified for conflict-free updates."
+    "policy": "Licensed enterprises and their AI agents have 100% freedom to customize UI, responsive layouts, 9 typed extension hooks, custom workspace helpers, and checkout flows in user-workspace/** under Zero Runtime Lock-in (0 production phone-home calls), while core-engine/** and src/lib/security-utils.ts remain read-only and SHA-256 integrity-verified for conflict-free updates."
   }
 }

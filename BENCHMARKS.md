@@ -1,6 +1,6 @@
 # Startlyst — Verified Engineering Benchmarks, Reproduction Methodology & Architectural Boundaries
 
-> **Policy**: Every figure in Section 2 is an empirically measured result recorded inside an isolated, air-gapped `/tmp` build of a compiled Startlyst customer storefront archive (`holding_annual`, `181` files including root `AI_AGENT_HANDOFF.md`) with zero external network traffic. No synthetic projections, unverified marketing claims, or cherry-picked micro-benchmarks appear in this document.
+> **Policy**: Every figure in Section 2 is a reference-hardware snapshot recorded inside an isolated, air-gapped `/tmp` build of a compiled Startlyst customer storefront archive (`holding_annual`, `181` files including root `AI_AGENT_HANDOFF.md`) with zero external network traffic. Throughput and latency measurements depend on buyer CPU, NVMe, and cloud tier and are provided AS-IS under UCC § 2-316 (not performance guarantees). Functional, security, parity, and scale invariants are verified continuously across **29 active CI verification suites**.
 
 ---
 
@@ -25,8 +25,8 @@
 | :--- | :--- | :--- |
 | 1 | `node verify-installation.mjs` | All files SHA-256 + Merkle Root + SLDL invariants + 8 AI manifests verified (`EXIT=0`) |
 | 2 | `npm install` | `111` packages installed, `0` production vulnerabilities (`EXIT=0`) |
-| 3 | `npm run setup` | Non-destructive `.env.local` secret bootstrap + live SQLite DDL verification (`14` tables / `22` indexes, `EXIT=0`) |
-| 4 | `npm run startlyst:doctor` | Doctor v2: `0` errors · `20` checks passed across 7 domains (incl. offline 365-day SBOM/continuity freshness & `npm run renewal:brief`) + `9` UI-independent contract tests (`npm run verify:all` `EXIT=0`) |
+| 3 | `npm run setup` | Non-destructive `.env.local` secret bootstrap + live SQLite DDL verification (`14` tables / `23` explicit indexes, `EXIT=0`) |
+| 4 | `npm run startlyst:doctor` | Doctor v2.4.0 (Schema `2.1.0`): `0` errors · `29` baseline checks (up to `33` conditional) across `8` domains (incl. `--verify-zip`, offline 365-day SBOM/continuity freshness & `npm run renewal:brief`) + `9` UI-independent contract tests (`npm run verify:all` `EXIT=0`) |
 | 5 | `npm run build` (`next build`) | Compiled in **`1.89s`** · Storefront `/` First Load JS **`112 kB`** (`8.82 kB` route + `103 kB` shared) (`EXIT=0`) |
 | 6 | `node verify-installation.mjs` (post-build) | Full post-build cryptographic & manifest parity verified (`EXIT=0`) |
 
@@ -71,8 +71,8 @@ Workload mix against live `next start` (`O(1)` sliding-window counter enabled, `
 | **Paginated MCP `search_catalog` (100k SKUs)** | **`~1.5–1.8 ms`** response · **`2.04 KB`** bounded JSON-RPC payload | 5-tool live MCP server (`get_storefront_catalog`, `search_catalog`, `get_product_by_sku`, `get_inventory_and_quote`, `create_agent_checkout_session`) |
 | **AI Discovery Payload Hygiene (`llms*.txt`)** | Per-product `/api/products/[slug]/llms.txt` **`~1.05 KB`** · root `/llms.txt` & `/llms-full.txt` strictly byte-capped | Prevents context-window bloat at 100k–500k SKUs while preserving full per-SKU machine readability |
 | **500,000-SKU Sitemap Sharding** | **`11` deterministic shards** (`50,000` URLs/shard max, Standards-compliant `sitemap.xml` index) | `computeSitemapShardPlan()` + `core-engine/discovery-delegates.ts` |
-| **Zero-Support Guardrails (Doctor v2.2 + Contracts)** | **Doctor v2.2 (8 domains)** incl. `--fix`, `--restore-core`, opt-in `--probe-connectors` Core vs. External Connector fault isolation, `--verify-detach`, `--export-renewal-brief` offline SBOM + Symbiotic ROI brief · **`9` UI-independent contract tests** | Full `npm run verify:all` (`doctor` + `verify:install` + `tsc --noEmit` + `lint-boundaries` + `test:contracts`) passes `EXIT=0`; read-only `npm run sync-core -- --check-updates` mutates `0` bytes; offline freshness windows (`0–269d` / `270–364d` / `365+d`) stay strictly non-destructive (`EXIT=0`) |
-| **Control-Plane Anti-Abuse & Entitlement Enforcement** | **`7/7` Attack Vectors Blocked (Next.js === Cloudflare Edge 100% Parity)** + offline `sync-core.mjs` `BRAND_BINDING_MISMATCH` (`EXIT=1`, `0` bytes mutated) | Verified slot caps (`1/3/12/UNLIMITED`), downgrade selection gate (`HTTP 409` -> `/api/license/brands`) & 90-day swap cooldown (`HTTP 429`), tier-escalation block (`HTTP 403`), Option B pre-first-ZIP 72h refund & 1 lifetime refund cap, `past_due` pause (`HTTP 402`) + chargeback Visa CE 3.0 permanent block, and Fair-Use burst guard (`15 req/min`, `HTTP 429`) under Zero Runtime Lock-in |
+| **Zero-Support Guardrails (Doctor v2.4.0 + Contracts)** | **Doctor v2.4.0 (8 domains, 29 baseline to 33 conditional customer checks)** incl. `--fix`, `--restore-core`, `--verify-zip`, opt-in `--probe-connectors` Core vs. External Connector fault isolation, `--verify-detach`, `--export-renewal-brief` offline SBOM + Symbiotic ROI brief · **`9` UI-independent contract tests** | Full `npm run verify:all` (`doctor` + `verify:install` + `tsc --noEmit` + `lint-boundaries` + `test:contracts`) passes `EXIT=0`; read-only `npm run sync-core -- --check-updates` mutates `0` bytes; offline freshness windows (`0–269d` / `270–364d` / `365+d`) stay strictly non-destructive (`EXIT=0`) |
+| **Control-Plane Anti-Abuse & Entitlement Enforcement** | **`7/7` Attack Vectors Blocked (Next.js === Cloudflare Edge 100% Parity)** + offline `sync-core.mjs` `BRAND_BINDING_MISMATCH` (`EXIT=1`, `0` bytes mutated) | Verified slot caps (`1/3/12/UNLIMITED`), downgrade selection gate (`HTTP 409` -> `/api/license/brands`) & 90-day swap cooldown (`HTTP 429`), tier-escalation block (`HTTP 403`), Option B pre-first-ZIP 72h refund & 1 lifetime refund cap, `past_due` pause (`HTTP 402`) + chargeback permanent block with structured fulfillment & Visa CE 3.0 evidence fields (where prior undisputed history qualifies), and Fair-Use burst guard (`15 req/min`, `HTTP 429`) under Zero Runtime Lock-in |
 
 ---
 
