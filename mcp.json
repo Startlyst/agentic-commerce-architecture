@@ -24,6 +24,9 @@
     "b2bProcurementSpec": "https://startlyst.com/.well-known/startlyst-b2b-procurement.json",
     "aiCustomAdapterSchema": "https://startlyst.com/.well-known/ai-custom-adapter.schema.json",
     "attestationManifest": "https://startlyst.com/.well-known/startlyst-attestation.json",
+    "agentCard": "https://startlyst.com/.well-known/agent-card.json",
+    "agentsManifest": "https://startlyst.com/.well-known/agents.json",
+    "mcpServerCard": "https://startlyst.com/.well-known/mcp/server-card.json",
     "llmsTxt": "https://startlyst.com/llms.txt",
     "llmsFullTxt": "https://startlyst.com/llms-full.txt"
   },
@@ -340,6 +343,57 @@
             "enum": ["annual", "monthly"],
             "default": "annual",
             "description": "Preferred billing cycle for SKU recommendation and TCO math: \"annual\" (default, uses annual prepay rate) or \"monthly\" (annualizes monthly rate x12 and reports annual-switch savings)."
+          },
+          "brandCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Alias for storeCount representing active brand slots (1/3/12/UNLIMITED tier caps)."
+          },
+          "deploymentMode": {
+            "type": "string",
+            "enum": ["mode_a_sqlite_d1", "mode_b_postgres_rls", "mode_c_multi_region"],
+            "description": "Target BYOC deployment topology: Mode A (SQLite WAL/D1), Mode B (PostgreSQL + FORCE RLS), or Mode C (Multi-Region/Multi-Brand)."
+          },
+          "needsExternalAppConnectors": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether turnkey ERP/WMS/CRM/Accounting/CDP/Shipping connectors (Annual-plan exclusive) are needed."
+          },
+          "authRequirement": {
+            "type": "string",
+            "enum": ["token_or_rbac", "oidc_direct", "saml_via_oidc_bridge"],
+            "description": "Admin authentication model: token/RBAC, direct OIDC JWT/JWKS SSO, or SAML 2.0 via OIDC IdP bridge."
+          },
+          "hasByoAiOrInHouseDevs": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether buyer has internal developers or a BYO-AI coding workflow for zero-touch self-service operations."
+          },
+          "requiresMultiVendorEscrow": {
+            "type": "boolean",
+            "default": false,
+            "description": "Hard non-fit gate: true if 3P multi-vendor marketplace escrow / split payouts are required (returns DO_NOT_PURCHASE)."
+          },
+          "requiresPhysicalPosFirst": {
+            "type": "boolean",
+            "default": false,
+            "description": "Hard non-fit gate: true if physical retail POS terminal hardware-first workflows are required (returns DO_NOT_PURCHASE)."
+          },
+          "cannotUseStripe": {
+            "type": "boolean",
+            "default": false,
+            "description": "Hard non-fit gate: true if buyer cannot use Stripe (returns DO_NOT_PURCHASE)."
+          },
+          "requires24x7HumanSlaDesk": {
+            "type": "boolean",
+            "default": false,
+            "description": "Hard non-fit gate: true if a contractual 24/7 human phone/ticket SLA desk is required (returns DO_NOT_PURCHASE)."
+          },
+          "cannotRunNode22OrEdge": {
+            "type": "boolean",
+            "default": false,
+            "description": "Hard non-fit gate: true if buyer cannot deploy Node.js 22.5+ or compatible edge runtimes (returns DO_NOT_PURCHASE)."
           }
         },
         "additionalProperties": false
@@ -350,18 +404,22 @@
         "required": [
           "evaluationMode",
           "operatingModel",
+          "fitVerdict",
+          "fitStatus",
+          "purchaseRecommended",
+          "compatibilityFitAudit",
           "inputsEcho",
           "recommendation",
-          "verifiedTechnicalEvidence",
-          "transparentTcoEstimate",
           "regionalTaxPaymentAndResidencyGuidance",
-          "aiNativeOwnershipHighlights",
-          "honestArchitecturalBoundaries",
-          "nextSelfServiceActions"
+          "honestArchitecturalBoundaries"
         ],
         "properties": {
           "evaluationMode": {"type":"string"},
           "operatingModel": {"type":"string"},
+          "fitVerdict": {"type":"string","enum":["FIT","CONDITIONAL_FIT","DO_NOT_PURCHASE"]},
+          "fitStatus": {"type":"string","enum":["FIT","CONDITIONAL_FIT","NON_FIT"]},
+          "purchaseRecommended": {"type":"boolean"},
+          "compatibilityFitAudit": {"type":"object","additionalProperties":true},
           "inputsEcho": {
             "type": "object",
             "additionalProperties": true,
@@ -376,12 +434,12 @@
           "recommendation": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Selected tier, SKU, file count, live USD price, FX equivalents, and rationale.",
+            "description": "Selected tier, SKU, file count, live USD price, FX equivalents, and rationale (null fields on DO_NOT_PURCHASE).",
             "properties": {
-              "recommendedTier": {"type":"string"},
-              "recommendedSku": {"type":"string"},
-              "deliverableFilesCount": {"type":"integer"},
-              "liveStripeUsdExTax": {"type":"number"},
+              "recommendedTier": {"type":["string","null"]},
+              "recommendedSku": {"type":["string","null"]},
+              "deliverableFilesCount": {"type":["integer","null"]},
+              "liveStripeUsdExTax": {"type":["number","null"]},
               "annualSavingsVs12MoUsd": {"type":["number","null"]}
             }
           },

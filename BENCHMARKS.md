@@ -1,6 +1,6 @@
 # Startlyst — Verified Engineering Benchmarks, Reproduction Methodology & Architectural Boundaries
 
-> **Policy**: Every figure in Section 2 is a reference-hardware snapshot recorded inside an isolated, air-gapped `/tmp` build of a compiled Startlyst customer storefront archive (`holding_annual`, `181` files including root `AI_AGENT_HANDOFF.md`) with zero external network traffic. Throughput and latency measurements depend on buyer CPU, NVMe, and cloud tier and are provided AS-IS under UCC § 2-316 (not performance guarantees). Functional, security, parity, and scale invariants are verified continuously across **29 active CI verification suites**.
+> **Policy**: Every figure in Section 2 is a reference-hardware snapshot recorded inside an isolated, air-gapped `/tmp` build of a compiled Startlyst customer storefront archive (`holding_annual`, `181` files including root `AI_AGENT_HANDOFF.md`) with zero external network traffic. Throughput and latency measurements depend on buyer CPU, NVMe, and cloud tier and are provided AS-IS under UCC § 2-316 (not performance guarantees). Functional, security, parity, and scale invariants are verified continuously across **30 active CI verification suites**.
 
 ---
 
