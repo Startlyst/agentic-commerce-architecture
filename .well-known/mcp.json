@@ -368,7 +368,7 @@
           "hasByoAiOrInHouseDevs": {
             "type": "boolean",
             "default": true,
-            "description": "Whether buyer has internal developers or a BYO-AI coding workflow for zero-touch self-service operations."
+            "description": "Whether buyer has internal developers or a BYO-AI coding workflow for self-service software operations."
           },
           "requiresMultiVendorEscrow": {
             "type": "boolean",
@@ -553,7 +553,7 @@
           "operatingModel": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Zero-support flags and $0 UI redesign fee.",
+            "description": "Self-service licensing flags and $0 UI redesign fee.",
             "properties": {"zeroHumanSupportDesk":{"type":"boolean"},"additionalUiRedesignLicenseFeeUsd":{"type":"number"}}
           },
           "handoffArtifactsIncludedInEveryZip": {
@@ -767,7 +767,7 @@
           "operatingModelAndLegalSummary": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Zero-touch flags, clickwrap requirement, 72h refund window, and shared responsibility.",
+            "description": "Self-service licensing flags, clickwrap requirement, 72h refund window, and shared responsibility.",
             "properties": {
               "zeroTouchSelfService": {"type":"boolean"},
               "clickwrapRequiredBeforeCheckout": {"type":"boolean"},
@@ -818,7 +818,7 @@
   ],
   "aiSymbiosisGovernance": {
     "byoAiAuthorized": true,
-    "policyTitle": "Enterprise BYO-AI & Future-Proof Symbiosis Authorized",
+    "policyTitle": "Enterprise BYO-AI & Forward-Compatible Interoperability Authorized",
     "authorizedAiEcosystems": [
       "Autonomous CLI Engineering Agents",
       "Enterprise AI Coding IDEs (.aiignore-native)",

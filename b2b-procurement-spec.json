@@ -1,7 +1,7 @@
 {
   "schemaVersion": "acp-mcp-2026-12",
   "vendor": "Startlyst",
-  "organization": "Startlyst Global Sovereign Operations",
+  "organization": "Startlyst Autonomous Systems",
   "contactEmail": "ops@startlyst.com",
   "securityContactEmail": "compliance@startlyst.com",
   "canonicalOrigin": "https://startlyst.com",
@@ -89,21 +89,31 @@
     }
   },
   "verifiedEngineeringBenchmarks": {
+    "reproduceCommand": "npm run benchmark:reproduce",
+    "measuredEnvironment": "Apple M2 (8 cores, 8 GB RAM, darwin arm64, Node.js v24.22.0)",
+    "measuredAtUtc": "2026-12-27T07:50:05.933Z",
     "nextJsVersion": "15.5.29",
-    "firstLoadJsKb": 112,
-    "productionBuildSec": 1.89,
-    "sustained60sMixedLoadC60": {
-      "totalRequests": 240218,
-      "sustainedRps": 4003.6,
+    "lockfilePackagesCount": 426,
+    "avgZipCompileMs": 240.11,
+    "localLoopbackMixedLoadC32": {
+      "totalRequests": 65792,
+      "durationSec": 5,
+      "sustainedRps": 13155.2,
       "http200Pct": 100,
-      "peakRssMb": 351.27,
-      "postGcHeapMb": 34.33,
+      "p50Ms": 2.31,
+      "p95Ms": 2.84,
+      "p99Ms": 3.97,
+      "peakRssMb": 164.69,
+      "heapUsedMb": 23.44,
       "container512MbSafe": true
     },
     "sqliteWal310kRows": {
-      "indexedReadQps": 392354.7,
-      "mixedWps": 10508.7,
-      "sqliteBusyPct": 0
+      "indexedReadQps": 329043.5,
+      "readP50Ms": 0.0026,
+      "mixedWps": 57083.8,
+      "sqliteBusyPct": 0,
+      "fts5SearchP50Ms": 0.0227,
+      "fts5SearchP95Ms": 0.0308
     },
     "hostCutoutWorkerHttp200Pct": 100,
     "zeroRuntimeLockIn": true,
@@ -118,13 +128,13 @@
       "customerMaxChecks": 33,
       "checks": 29,
       "contractTests": 9,
-      "activeVerificationSuites": 32,
+      "activeVerificationSuites": 33,
       "sqliteTables": 14,
       "sqliteExplicitIndexes": 23,
       "extensionHooks": 9,
       "prebuiltBackendModules": 6,
       "geoPingUrls": 41,
-      "measurementMethodology": "Build/60s-load/310k-WAL numbers are reference-hardware local /tmp snapshots (hardware-dependent, provided AS-IS under UCC § 2-316); functional, scale, and security invariants execute continuously across 32 active CI verification suites.",
+      "measurementMethodology": "SQLite WAL (310k rows), local TCP loopback HTTP load (C=32), package-lock.json (426 pkgs), and 8-plan ZIP compilation are directly reproducible via `npm run benchmark:reproduce` (hardware-dependent, provided AS-IS under UCC § 2-316); functional, 500k-SKU scale, and security invariants execute continuously across 33 active CI verification suites.",
       "aiGuardrailBoundaryLinter": true,
       "externalConnectorFaultIsolationFlag": "--probe-connectors",
       "reversibleDetachVerificationFlag": "--verify-detach",
@@ -216,7 +226,7 @@
     }
   },
   "protocol": "startlyst.b2b-procurement.si/v1",
-  "merkleRootReference": "83bfbc3ead9ce022cff3c809e155577eca347e209b2af23d9187f20334de83d2",
+  "merkleRootReference": "ee2e2085447f316041275949bc506e34aaaa6d7462d262d235f284a0726b7a70",
   "pricingMasterReference": [
     {
       "tier": "Tier 1: Startup Series-A",

@@ -1,6 +1,6 @@
 # Security Policy & Responsible Disclosure
 
-Startlyst Global Sovereign Operations (`https://startlyst.com`) treats platform security, cryptographic integrity, and customer storefront safety as primary engineering invariants. We welcome coordinated, good-faith vulnerability reports from security researchers, enterprise security teams, and licensees.
+Startlyst Autonomous Systems (`https://startlyst.com`) treats platform security, cryptographic integrity, and customer storefront safety as primary engineering invariants. We welcome coordinated, good-faith vulnerability reports from security researchers, enterprise security teams, and licensees.
 
 ---
 
