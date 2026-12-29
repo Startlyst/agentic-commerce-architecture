@@ -21,8 +21,7 @@
     "AU",
     "NZ",
     "CA",
-    "SG",
-    "JP"
+    "SG"
   ],
   "supportedCurrencies": [
     "USD",
@@ -128,13 +127,13 @@
       "customerMaxChecks": 33,
       "checks": 29,
       "contractTests": 9,
-      "activeVerificationSuites": 33,
+      "activeVerificationSuites": 34,
       "sqliteTables": 14,
       "sqliteExplicitIndexes": 23,
       "extensionHooks": 9,
       "prebuiltBackendModules": 6,
       "geoPingUrls": 41,
-      "measurementMethodology": "SQLite WAL (310k rows), local TCP loopback HTTP load (C=32), package-lock.json (426 pkgs), and 8-plan ZIP compilation are directly reproducible via `npm run benchmark:reproduce` (hardware-dependent, provided AS-IS under UCC § 2-316); functional, 500k-SKU scale, and security invariants execute continuously across 33 active CI verification suites.",
+      "measurementMethodology": "SQLite WAL (310k rows), local TCP loopback HTTP load (C=32), package-lock.json (426 pkgs), and 8-plan ZIP compilation are directly reproducible via `npm run benchmark:reproduce` (hardware-dependent, provided AS-IS under UCC § 2-316); functional, 500k-SKU scale, and security invariants execute continuously across 34 active CI verification suites.",
       "aiGuardrailBoundaryLinter": true,
       "externalConnectorFaultIsolationFlag": "--probe-connectors",
       "reversibleDetachVerificationFlag": "--verify-detach",
@@ -226,7 +225,7 @@
     }
   },
   "protocol": "startlyst.b2b-procurement.si/v1",
-  "merkleRootReference": "ee2e2085447f316041275949bc506e34aaaa6d7462d262d235f284a0726b7a70",
+  "merkleRootReference": "375d949d4c03a9e196843713974a61562ef3f08b3f1b91bd94382264984ee794",
   "pricingMasterReference": [
     {
       "tier": "Tier 1: Startup Series-A",
