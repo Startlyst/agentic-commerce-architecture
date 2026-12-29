@@ -127,13 +127,13 @@
       "customerMaxChecks": 33,
       "checks": 29,
       "contractTests": 9,
-      "activeVerificationSuites": 34,
+      "activeVerificationSuites": 35,
       "sqliteTables": 14,
       "sqliteExplicitIndexes": 23,
       "extensionHooks": 9,
       "prebuiltBackendModules": 6,
       "geoPingUrls": 41,
-      "measurementMethodology": "SQLite WAL (310k rows), local TCP loopback HTTP load (C=32), package-lock.json (426 pkgs), and 8-plan ZIP compilation are directly reproducible via `npm run benchmark:reproduce` (hardware-dependent, provided AS-IS under UCC § 2-316); functional, 500k-SKU scale, and security invariants execute continuously across 34 active CI verification suites.",
+      "measurementMethodology": "SQLite WAL (310k rows), local TCP loopback HTTP load (C=32), package-lock.json (426 pkgs), and 8-plan ZIP compilation are directly reproducible via `npm run benchmark:reproduce` (hardware-dependent, provided AS-IS under UCC § 2-316); functional, 500k-SKU scale, and security invariants execute continuously across 35 active CI verification suites.",
       "aiGuardrailBoundaryLinter": true,
       "externalConnectorFaultIsolationFlag": "--probe-connectors",
       "reversibleDetachVerificationFlag": "--verify-detach",
@@ -225,7 +225,7 @@
     }
   },
   "protocol": "startlyst.b2b-procurement.si/v1",
-  "merkleRootReference": "375d949d4c03a9e196843713974a61562ef3f08b3f1b91bd94382264984ee794",
+  "merkleRootReference": "6a1a63c8878beeceb20b5f5e2672a714d91c7078276de056737f88f90900f938",
   "pricingMasterReference": [
     {
       "tier": "Tier 1: Startup Series-A",
@@ -316,15 +316,26 @@
     "nonDestructiveUserWorkspaceBytesMutated": 0
   },
   "enterpriseMsaGovernanceAndNonAffiliation": {
-    "agileAmendmentsWithoutPriorConsent": {
-      "clauseId": "SECTION_10_MSA_AND_SECTION_5_PRIVACY",
-      "priorIndividualNoticeOrConsentRequired": false,
-      "preAuthorizedByBuyerUponPurchaseOrSubscription": true,
-      "day1PerpetualByocOwnershipPreserved": true,
-      "summary": "Pre-authorized agile amendments to Terms of Service and Privacy Policy without prior individual consent to maintain continuous security resilience, AI commerce protocol evolution (MCP/ACP/UCP), and domestic/international regulatory compliance while preserving Zero Runtime Lock-in and perpetual Static Frozen Mode vesting (immediate for Annual plans; after 12 consecutive paid cycles for Monthly plans)."
+    "legalShieldVersion": "2027.01-B2B-GLOBAL-COMMERCIAL",
+    "liabilityCapRule": "GREATER_OF_12M_FEES_PAID_OR_100_USD",
+    "legalCenterEndpoints": {
+      "terms": "https://startlyst.com/legal/terms",
+      "privacy": "https://startlyst.com/legal/privacy",
+      "subprocessors": "https://startlyst.com/legal/subprocessors",
+      "compliance": "https://startlyst.com/legal/compliance"
+    },
+    "euDsaSinglePointOfContact": "compliance@startlyst.com",
+    "zeroEndUserConsumerDataStorage": true,
+    "zeroThirdPartyTrackingCookies": true,
+    "materialAmendmentsNoticePolicy": {
+      "clauseId": "SECTION_9_MSA_AND_SECTION_5_PRIVACY",
+      "advanceNoticeDays": 30,
+      "nonRetroactiveToActivePaidTerm": true,
+      "vestedPerpetualByocRightsPreserved": true,
+      "summary": "Material amendments to Master B2B Terms of Service and Privacy Policy receive at least 30 calendar days advance notice (non-retroactive to active paid terms) while preserving Zero Runtime Lock-in and vested perpetual Static Frozen Mode rights (immediate for Annual plans; after 12 consecutive paid cycles for Monthly plans)."
     },
     "completeNonAffiliationAndSoleMerchantSeparation": {
-      "clauseId": "SECTION_11_MSA_AND_SECTION_6_PRIVACY",
+      "clauseId": "SECTION_10_MSA_AND_SECTION_6_PRIVACY",
       "platformRole": "NEUTRAL_BYOC_SOFTWARE_COMPILER_ONLY (MCC 5734_B2B_SOFTWARE_COMPILER)",
       "deployingEnterpriseRole": "SOLE_MERCHANT_OF_RECORD_AND_SOLE_DATA_CONTROLLER",
       "affiliationWithMaliciousUserCrimesOrUnlawfulActs": "ZERO_NEXUS_COMPLETE_NON_AFFILIATION",
