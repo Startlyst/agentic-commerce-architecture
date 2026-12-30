@@ -127,13 +127,13 @@
       "customerMaxChecks": 33,
       "checks": 29,
       "contractTests": 9,
-      "activeVerificationSuites": 35,
+      "activeVerificationSuites": 36,
       "sqliteTables": 14,
       "sqliteExplicitIndexes": 23,
       "extensionHooks": 9,
       "prebuiltBackendModules": 6,
       "geoPingUrls": 41,
-      "measurementMethodology": "SQLite WAL (310k rows), local TCP loopback HTTP load (C=32), package-lock.json (426 pkgs), and 8-plan ZIP compilation are directly reproducible via `npm run benchmark:reproduce` (hardware-dependent, provided AS-IS under UCC § 2-316); functional, 500k-SKU scale, and security invariants execute continuously across 35 active CI verification suites.",
+      "measurementMethodology": "SQLite WAL (310k rows), local TCP loopback HTTP load (C=32), package-lock.json (426 pkgs), and 8-plan ZIP compilation are directly reproducible via `npm run benchmark:reproduce` (hardware-dependent, provided AS-IS under UCC § 2-316); functional, 500k-SKU scale, and security invariants execute continuously across 36 active CI verification suites.",
       "aiGuardrailBoundaryLinter": true,
       "externalConnectorFaultIsolationFlag": "--probe-connectors",
       "reversibleDetachVerificationFlag": "--verify-detach",
@@ -225,7 +225,7 @@
     }
   },
   "protocol": "startlyst.b2b-procurement.si/v1",
-  "merkleRootReference": "6a1a63c8878beeceb20b5f5e2672a714d91c7078276de056737f88f90900f938",
+  "merkleRootReference": "e5bf4d2550ef2c48846f318fc12417bb48809cbb44836ba10416233689091908",
   "pricingMasterReference": [
     {
       "tier": "Tier 1: Startup Series-A",
